@@ -105,7 +105,7 @@ LogAgent.debugLogSdk(true);
 ```
 ####2.传入token
 传入游戏相对应的token。该接口位于LogAgent类中。
-#####2.1接口定义LogAgent.setToken
+#####2.1接口定义
 <table>
    <tr>
       <td>接口定义</td>
