@@ -1511,6 +1511,39 @@ LogAgent.sendCustomizedFunnel("Lambdacloud","新手阶段", "登录游戏", "成
 
 时间格式约定如下："yyyy-MM-dd'T'HH:mm:ss.SSSZ"
 
+###日志格式介绍
+
+1.格式Ⅰ
+
+key[value]
+示例:
+```
+//在游戏中获取金币后调用
+//若游戏中用户ID为"Lambdacloud",当前"钻石"总数为100,性别为男性的玩家在完成任务"寻找紫龙心"中获得了金币类型为"钻石",数量为"20"的金币。
+Map<String,String> properties = new HashMap<String, String>();
+properties.put("gender","男");
+LogAgent.sendGainCoinInfo("Lambdacloud", "钻石", 20, 120, "完成任务"寻找紫龙心"", properties);
+//其中传入参数"钻石"发送日志格式为:ldp_coin_type["钻石"]
+
+```
+
+2.格式Ⅱ
+
+Map
+示例:
+```
+//在游戏中获取金币后调用
+//若游戏中用户ID为"Lambdacloud",当前"钻石"总数为100,性别为男性的玩家在完成任务"寻找紫龙心"中获得了金币类型为"钻石",数量为"20"的金币。
+Map<String,String> properties = new HashMap<String, String>();
+properties.put("gender","男");
+LogAgent.sendGainCoinInfo("Lambdacloud", "钻石", 20, 120, "完成任务"寻找紫龙心"", properties);
+//其中传入参数properties发送日志格式为Map形式
+
+```
+
+
+
+
 
   [1]: https://github.com/lambdacloud/LambdacloudSDK/tree/master/android
   [2]: https://github.com/lambdacloud/cocos2d-x/tree/v2/samples/Cpp/TestCpp/Classes/LambdacloudTest
