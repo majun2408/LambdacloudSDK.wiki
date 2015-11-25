@@ -671,7 +671,9 @@ LogAgent.sendLevelFailInfo("Lambdacloud", "勇闯恶龙谷", properties);
 示例：开始关卡1---开始关卡2---结束关卡1/关卡1失败---结束关卡2/关卡2失败。
 - 不遵循以上规则可能会造成以下问题：
  - 由于只调用了LogAgent.senlTaskBeginInfo或者Taskname前后不一致，都会造成系统统计只有开始没有结束。从而导致数据异常。
+
 #####9.3示例
+
 ######9.3.1开始任务示例
 ```
 //任务开始后调用
@@ -698,7 +700,9 @@ LogAgent.sendTaskFailInfo("Lambdacloud", "寻找紫龙心", properties);
 ```
 ####10.道具统计
 该功能主要用于统计用户在游戏内获得道具信息，购买道具信息，以及消耗道具信息。该接口位于LogAgent类中。
+
 #####10.1接口定义
+
 ######10.1.1获得道具信息
 <table>
    <tr>
@@ -816,7 +820,9 @@ LogAgent.sendTaskFailInfo("Lambdacloud", "寻找紫龙心", properties);
       <td>其他特性</td>
    </tr>
 </table>
+
 #####10.2示例
+
 ######10.2.1得到道具示例
 ```
 //在游戏中获取到道具后调用
@@ -841,9 +847,12 @@ Map<String,String> properties = new HashMap<String, String>();
 properties.put("gender","男");
 LogAgent.sendConsumeItemInfo("Lambdacloud", "能量水", properties);
 ```
+
 ####11.金币统计
 该功能主要用于用户在游戏中获得金币，消耗金币的统计。该接口位于LogAgent中。
+
 #####11.1接口定义
+
 ######10.1.1获取金币信息
 <table>
    <tr>
@@ -961,7 +970,9 @@ LogAgent.sendConsumeItemInfo("Lambdacloud", "能量水", properties);
 #####11.2说明
 - 通过LogAgent.sendGainCoinInfo来统计获取金币信息，通过LogAgent.sendConsumeCoinInfo来统计消耗金币信息。
 - 支持多类型金币统计。比如金币+钻石组合等。通过接口中coinType参数来指定金币类型。
+
 #####11.3示例
+
 ######11.3.1获取金币信息示例
 ```
 //在游戏中获取金币后调用
@@ -1176,7 +1187,9 @@ properties.put("startTime", "2015-11-24'T'17:31:17.231");
 properties.put("quitTime", "2015-11-24'T'18:23:12.254");
 LogAgent.sendCustomizedInfo("Lambdacloud","ldp_play_time", properties);
 ```
+
 ###漏斗日志
+
 ####接口定义
 <table>
    <tr>
@@ -1241,7 +1254,9 @@ Map<String,String> properties = new HashMap<String, String>();
 properties.put("gender","男");
 LogAgent.sendCustomizedFunnel("Lambdacloud","新手阶段", "登录游戏", "成功", null, properties);
 ```
+
 ##注意事项
+
 ###保留字符
 1.在调用相应发送日志接口时，参数内不可包含"["，"]"，","字符。
 2.在调用相应发送日志接口时，参数内不可包含"日志类型"，"时间"，"用户ID"。
