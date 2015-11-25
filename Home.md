@@ -459,8 +459,6 @@ LogAgent.sendUserTag("Lambdacloud", "付费用户", "小额付费用户");
    <tr>
       <td>接口定义</td>
       <td colspan="3">sendLevelBeginInfo(String userID, String levelName, Map&lt;String, String&gt; properties)</td>
-      <td></td>
-      <td></td>
    </tr>
    <tr>
       <td>接口说明</td>
