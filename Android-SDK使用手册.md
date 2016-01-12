@@ -1255,7 +1255,7 @@ LogAgent.sendDeviceInfo("Lambdacloud", properties);
       <td>methods</td>
       <td>String</td>
       <td>否</td>
-      <td>指定方法名，方法名之间只用","隔开，例如String menthods = "getSystemOs,getBatteryPower"</td>
+      <td>指定方法名，方法名之间使用","隔开，例如String menthods = "getSystemOs,getBatteryPower"</td>
    </tr>
    <tr>
       <td>properties</td>
