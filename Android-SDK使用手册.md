@@ -1178,9 +1178,10 @@ LogAgent.sendConsumeItemInfo("Lambdacloud", "123456", "大礼包", "100", "CNY",
 
 ####13.设备信息统计
 
-该功能主要用于统计设备信息。该接口位于LogAgent类中。
+该功能主要用于统计设备信息。该接口位于LogAgent类中。 默认发送所有设备信息包括:网络连接状态("getInternetConnectionStatus"),设备型号("getDeviceName"),运营商信息("getOperationInfo"),系统版本("getSystemOs"),位置信息("getLocation"),电量("getBatteryPower") . 自定义设备信息:在methods参数中传入上述特定字段即可。
 
-#####13.1接口定义
+#####13.1默认设备信息
+######13.1.1接口定义
 
 <table>
    <tr>
@@ -1214,7 +1215,7 @@ LogAgent.sendConsumeItemInfo("Lambdacloud", "123456", "大礼包", "100", "CNY",
    </tr>
 </table>
 
-#####13.2示例
+######13.1.2示例
 
 ```
 //在SDK初始化时调用
@@ -1222,6 +1223,57 @@ LogAgent.sendConsumeItemInfo("Lambdacloud", "123456", "大礼包", "100", "CNY",
 Map<String,String> properties = new HashMap<String, String>();
 properties.put("gender","男");
 LogAgent.sendDeviceInfo("Lambdacloud", properties);
+```
+#####13.2指定设备信息
+######13.2.1接口定义
+
+<table>
+   <tr>
+      <td>接口定义</td>
+      <td colspan="3">sendDeviceInfo(String userID, String methods, Map&lt;String, String&gt; properties)</td>
+   </tr>
+   <tr>
+      <td>接口说明</td>
+      <td colspan="3">设备信息</td>
+   </tr>
+   <tr>
+      <td colspan="4">参数说明</td>
+   </tr>
+   <tr>
+      <td>参数</td>
+      <td>类型</td>
+      <td>能否为空</td>
+      <td>参数说明</td>
+   </tr>
+   <tr>
+      <td>userID</td>
+      <td>String</td>
+      <td>否</td>
+      <td>用户ID</td>
+   </tr>
+   <tr>
+      <td>methods</td>
+      <td>String</td>
+      <td>否</td>
+      <td>指定方法名，方法名之间只用","隔开，例如String menthods = "getSystemOs,getBatteryPower"</td>
+   </tr>
+   <tr>
+      <td>properties</td>
+      <td>Map<String, String></td>
+      <td>能</td>
+      <td>其他特性</td>
+   </tr>
+</table>
+
+######13.2.2示例
+
+```
+//在SDK初始化时调用
+//若游戏中用户ID为"Lambdacloud",性别为男性的玩家,发送操作系统以及电量。
+Map<String,String> properties = new HashMap<String, String>();
+properties.put("gender","男");
+String menthods = "getSystemOs,getBatteryPower";
+LogAgent.sendDeviceInfo("Lambdacloud", methods, properties);
 ```
 
 ####14.设备应用统计
