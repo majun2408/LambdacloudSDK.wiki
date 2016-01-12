@@ -1100,7 +1100,8 @@ NSMutableDictionary *properties = [[NSMutableDictionary alloc]initWithObjectsAnd
 ####12.设备信息统计
 
 该功能主要用于统计设备信息。该接口位于LogAgent类中。
-默认发送所有设备信息包括:设备型号(getDeviceName),系统版本(getSystemOS),网络状态(getInternetConnectionStatus),运营商信息(getOperationInfo).
+默认发送所有设备信息包括:网络连接状态("getInternetConnectionStatus"),设备型号("getDeviceName"),运营商信息("getOperationInfo"),系统版本("getSystemOs"),位置信息("getLocation"),电量("getBatteryPower")
+.
 自定义设备信息:在methods参数中传入上述特定字段即可。
 
 #####12.1接口定义
