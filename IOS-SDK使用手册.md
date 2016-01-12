@@ -28,6 +28,9 @@ lipo -info liblogsdk.a
 
    - 在Build Phases->Link Binary With Libraries中添加上述引用库
 
+4. 添加必要字段
+   - 为了使用定位需要在info.plist中添加字段key为:"NSLocationWhenInUseUsageDescription",Type为String,Value为任意字段。
+
 4. 使用SDK
 
    - 在需要使用SDK中相关方法时，#import "xxx.h"即可（xxx.h为所需头文件名称）
